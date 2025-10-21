@@ -1,0 +1,26 @@
+CompileFlags:
+  Add:
+    - --no-cuda-version-check
+    - "-I/home/liujun/miniconda3/envs/LeetCUDA/include/python3.11"
+    - "-I/home/liujun/miniconda3/envs/LeetCUDA/lib/python3.11/site-packages/pybind11/include"
+    - "-I/home/liujun/miniconda3/envs/LeetCUDA/lib/python3.11/site-packages/torch/include"
+    - "-I/home/liujun/miniconda3/envs/LeetCUDA/lib/python3.11/site-packages/torch/include/torch/csrc/api/include"
+    - "-I/usr/local/cuda-12.9/targets/x86_64-linux/include"
+  Remove:
+    - -forward-unknown-to-host-compiler
+    - -gencode*
+    - --generate-dependencies-with-compile
+    - --dependency-output
+    - --expt-relaxed-constexpr
+    - --ptxas-options=-v,--register-usage-level=10
+    - --threads
+    - --options-file
+    - --generate-code*
+    - -Xcompiler*
+    - -ccbin*
+    - -Xcudafe*
+    - --diag_suppress*
+    - --expt-extended-lambda
+  CompileFlags:
+    Add:
+      - -DCMAKE_PREFIX_PATH=/home/liujun/miniconda3/envs/LeetCUDA/lib/python3.11/site-packages/torch/share/cmake
